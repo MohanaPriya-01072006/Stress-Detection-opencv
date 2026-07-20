@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StressAI — Real-Time Stress Detection</title>
+    <meta name="description" content="AI-powered real-time stress detection using facial rPPG, heart rate, HRV, and emotion analysis.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Dashboard -->
+        <aside class="sidebar glass">
+            <div class="header">
+                <h1>StressAI</h1>
+                <p>Real-Time Physiological Analysis</p>
+            </div>
+
+            <div class="metrics-container">
+
+                <!-- Stress Level Card -->
+                <div class="metric-card" id="card-stress">
+                    <h3>Stress Level</h3>
+                    <div class="stress-score-container">
+                        <div class="stress-percentage" id="val-stress-score">--</div>
+                        <div class="stress-badge" id="val-stress">Calculating...</div>
+                    </div>
+                    <!-- Stress bar -->
+                    <div class="stress-bar-track">
+                        <div class="stress-bar-fill" id="stress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Heart Rate -->
+                <div class="metric-card">
+                    <h3>Heart Rate</h3>
+                    <div class="value">
+                        <span id="val-bpm">--</span>
+                        <span class="unit">BPM</span>
+                    </div>
+                </div>
+
+                <!-- HRV -->
+                <div class="metric-card">
+                    <h3>HRV</h3>
+                    <div class="value">
+                        <span id="val-hrv">--</span>
+                        <span class="unit">ms</span>
+                    </div>
+                </div>
+
+                <!-- Eye Blinks -->
+                <div class="metric-card">
+                    <h3>👁 Eye Blinks</h3>
+                    <div class="value">
+                        <span id="val-blinks">0</span>
+                        <span class="unit">blinks</span>
+                    </div>
+                </div>
+
+                <!-- Session Timer -->
+                <div class="metric-card">
+                    <h3>⏱ Session Time</h3>
+                    <div class="value" id="val-timer">00:00</div>
+                </div>
+
+                <!-- Emotion -->
+                <div class="metric-card">
+                    <h3>Emotion</h3>
+                    <div class="value" id="val-emotion">Analyzing...</div>
+                </div>
+
+                <div class="metric-footer">
+                    <span id="val-fps">0</span> FPS
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Video Feed -->
+        <main class="video-container glass">
+            <img id="video_feed" src="/video_feed" alt="Live video feed with face landmark overlay">
+            <div class="overlay-scanline"></div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
